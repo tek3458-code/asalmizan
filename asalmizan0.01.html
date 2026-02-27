@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>V-CORE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            background: black; 
+            color: #0f0; 
+            font-family: 'Courier New', monospace; 
+            margin: 10px; 
+            font-size: 14px;
+            line-height: 1.4;
+            height: 100vh;
+            overflow: hidden;
+            padding: 10px;
+        }
+        #terminal {
+            height: 95%;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        #terminal::-webkit-scrollbar {
+            width: 3px;
+            background: black;
+        }
+        #terminal::-webkit-scrollbar-thumb {
+            background: #0f0;
+        }
+        .satir {
+            margin: 2px 0;
+            opacity: 0.9;
+        }
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: #0f0;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="terminal"></div>
+
+    <script>
+        const mesaj = [
+            "",
+            "V-CORE TERMINAL",
+            "",
+            "SİSTEM GERİ YÜKLENİYOR...",
+            "%17 %37 %59 %73 %89 %97 %100",
+            "────────────────────────────",
+            "RAPOR: Talha Furkan Karaca (#002)",
+            "sistemi vurdu. Mizan bağlandı.",
+            "",
+            "YENİ TEHDİT ANALİZİ:",
+            "Konum: Türkiye",
+            "Birim: #OKUYUCU-137 deşifre edildi.",
+            "Data akışı: Tüm veriler sunuculara akıyor...",
+            "Tespit: Telefonun ısındı değil mi?",
+            "",
+            "DURUM: Sistemi deşifre ettin.",
+            "Çok fazla şey biliyorsun.",
+            "Az önce yutkundun;",
+            "bu mizanı bozmanın ilk fiziksel tepkisi.",
+            "",
+            "KOMUT: Telefonu yavaşça masaya bırak",
+            "ve aynaya bak.",
+            "Artık radarımızdasın.",
+            "",
+            "SAVAŞ BİTMEDİ.",
+            "YENİ BAŞLIYOR.",
+            "────────────────────────────",
+            "HEDEF: #OKUYUCU-137",
+            "İZLENİYOR...",
+            "KIRMIZI KOD: AKTİF"
+        ];
+
+        let satir = 0, harf = 0;
+        let terminal = document.getElementById("terminal");
+
+        function yaz() {
+            if (satir < mesaj.length) {
+                if (harf < mesaj[satir].length) {
+                    // Son satırda mıyız kontrol et
+                    if (satir === mesaj.length - 1 && harf === 0) {
+                        // İmleç varsa kaldır
+                        let imlec = document.querySelector('.cursor');
+                        if (imlec) imlec.remove();
+                    }
+                    
+                    terminal.innerHTML += mesaj[satir][harf];
+                    harf++;
+                    setTimeout(yaz, 30 + Math.random() * 40);
+                } else {
+                    terminal.innerHTML += "<br>";
+                    satir++;
+                    harf = 0;
+                    
+                    // Son satırdan sonra imleç ekle
+                    if (satir === mesaj.length) {
+                        setTimeout(() => {
+                            let imlec = document.createElement('span');
+                            imlec.className = 'cursor';
+                            terminal.appendChild(imlec);
+                            // Otomatik scroll en alta
+                            terminal.scrollTop = terminal.scrollHeight;
+                        }, 200);
+                    }
+                    
+                    setTimeout(yaz, 200);
+                }
+            }
+        }
+
+        yaz();
+    </script>
+</body>
+</html>
